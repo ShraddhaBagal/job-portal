@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company List with Logos</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      color: #2d3436;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0984e3;
+      margin-bottom: 25px;
+    }
+
+    .company-list {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .company-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #dfe6e9;
+      margin: 8px 0;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 6px solid #0984e3;
+      transition: 0.3s;
+    }
+
+    .company-item:hover {
+      background: #b2bec3;
+      transform: translateX(5px);
+    }
+
+    .company-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0984e3;
+    }
+
+    .company-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Companies</h1>
+    <ul id="companyList" class="company-list"></ul>
+  </div>
+
+  <script>
+    // Array of 50 companies with logos (using free icons)
+    const companies = [
+      { name: "TechNova Solutions", logo: "https://img.icons8.com/color/96/artificial-intelligence.png" },
+      { name: "HealthFirst Corp", logo: "https://img.icons8.com/color/96/hospital-room.png" },
+      { name: "AutoDrive Ltd", logo: "https://img.icons8.com/color/96/car.png" },
+      { name: "GreenFuture Energy", logo: "https://img.icons8.com/color/96/renewable-energy.png" },
+      { name: "AquaPure Systems", logo: "https://img.icons8.com/color/96/water.png" },
+      { name: "NextGen Robotics", logo: "https://img.icons8.com/color/96/robot-2.png" },
+      { name: "CloudMatrix Technologies", logo: "https://img.icons8.com/color/96/cloud-computing.png" },
+      { name: "DataCore Analytics", logo: "https://img.icons8.com/color/96/combo-chart.png" },
+      { name: "UrbanNest Realty", logo: "https://img.icons8.com/color/96/real-estate.png" },
+      { name: "BlueWave Electronics", logo: "https://img.icons8.com/color/96/electronics.png" },
+      { name: "VisionSoft Pvt Ltd", logo: "https://img.icons8.com/color/96/software.png" },
+      { name: "MediPlus Healthcare", logo: "https://img.icons8.com/color/96/medical-doctor.png" },
+      { name: "Foodify Kitchens", logo: "https://img.icons8.com/color/96/restaurant.png" },
+      { name: "SmartBuild Constructions", logo: "https://img.icons8.com/color/96/construction.png" },
+      { name: "EcoMotion Transport", logo: "https://img.icons8.com/color/96/electric-scooter.png" },
+      { name: "AgroGrow Industries", logo: "https://img.icons8.com/color/96/tractor.png" },
+      { name: "BrightFuture Education", logo: "https://img.icons8.com/color/96/school.png" },
+      { name: "CyberLink Networks", logo: "https://img.icons8.com/color/96/network.png" },
+      { name: "Quantum AI Labs", logo: "https://img.icons8.com/color/96/artificial-intelligence.png" },
+      { name: "SunPeak Solar", logo: "https://img.icons8.com/color/96/solar-panel.png" },
+      { name: "Orbit Financial Services", logo: "https://img.icons8.com/color/96/money-bag.png" },
+      { name: "PureLife Biotech", logo: "https://img.icons8.com/color/96/dna-helix.png" },
+      { name: "SafeGuard Insurance", logo: "https://img.icons8.com/color/96/insurance-agent.png" },
+      { name: "DreamWorks Interiors", logo: "https://img.icons8.com/color/96/interior-design.png" },
+      { name: "InnoWare Software", logo: "https://img.icons8.com/color/96/code.png" },
+      { name: "SwiftPay Fintech", logo: "https://img.icons8.com/color/96/mobile-payment.png" },
+      { name: "SkyNet Drones", logo: "https://img.icons8.com/color/96/drone.png" },
+      { name: "MetroMart Retail", logo: "https://img.icons8.com/color/96/shop.png" },
+      { name: "ProTech Security Systems", logo: "https://img.icons8.com/color/96/security-checked.png" },
+      { name: "OceanEdge Shipping", logo: "https://img.icons8.com/color/96/ship.png" },
+      { name: "Spark Motors", logo: "https://img.icons8.com/color/96/car.png" },
+      { name: "Elite Fashion House", logo: "https://img.icons8.com/color/96/t-shirt.png" },
+      { name: "PixelPerfect Studios", logo: "https://img.icons8.com/color/96/monitor.png" },
+      { name: "GlobalTrade Logistics", logo: "https://img.icons8.com/color/96/cargo-ship.png" },
+      { name: "SmartMed Devices", logo: "https://img.icons8.com/color/96/medical-mobile-app.png" },
+      { name: "HappyHomes Furniture", logo: "https://img.icons8.com/color/96/sofa.png" },
+      { name: "HyperCloud Hosting", logo: "https://img.icons8.com/color/96/cloud-database.png" },
+      { name: "PowerGrid Energy", logo: "https://img.icons8.com/color/96/electricity.png" },
+      { name: "DigitalStream Media", logo: "https://img.icons8.com/color/96/video.png" },
+      { name: "QuickFix IT Services", logo: "https://img.icons8.com/color/96/computer-support.png" },
+      { name: "NeoFoods Pvt Ltd", logo: "https://img.icons8.com/color/96/food.png" },
+      { name: "StarLink Communications", logo: "https://img.icons8.com/color/96/satellite.png" },
+      { name: "Infinity Designs", logo: "https://img.icons8.com/color/96/design.png" },
+      { name: "PrimeBank Ltd", logo: "https://img.icons8.com/color/96/bank.png" },
+      { name: "UrbanTech Startups", logo: "https://img.icons8.com/color/96/startup.png" },
+      { name: "EcoHome Appliances", logo: "https://img.icons8.com/color/96/washing-machine.png" },
+      { name: "BlueOrbit Aerospace", logo: "https://img.icons8.com/color/96/rocket.png" },
+      { name: "NextEra Pharmaceuticals", logo: "https://img.icons8.com/color/96/pills.png" },
+      { name: "BrightPath Consulting", logo: "https://img.icons8.com/color/96/consultation.png" },
+      { name: "OptiView Technologies", logo: "https://img.icons8.com/color/96/vr-glasses.png" },
+      { name: "CodeCraft Innovations", logo: "https://img.icons8.com/color/96/source-code.png" }
+    ];
+
+    // Display companies
+    const list = document.getElementById("companyList");
+
+    companies.forEach((company, index) => {
+      const li = document.createElement("li");
+      li.classList.add("company-item");
+
+      li.innerHTML = `
+        <img src="${company.logo}" alt="${company.name} Logo" class="company-logo">
+        <span class="company-name"> ${company.name}</span>
+      `;
+
+      list.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
